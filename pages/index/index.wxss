@@ -1,0 +1,6 @@
+/**index.wxss**/
+swiper{
+  height: 300rpx;
+  background-color: skyblue;
+}
+

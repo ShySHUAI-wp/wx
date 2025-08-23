@@ -1,0 +1,18 @@
+<view class="swiper">
+  <swiper autoplay interval="2000" 
+  indicator-dots indicator-color>
+
+    <swiper-item>
+  1
+  
+    </swiper-item>
+    <swiper-item>
+  2
+  
+    </swiper-item>
+    <swiper-item>
+  3
+  
+    </swiper-item>
+  </swiper>
+</view>
