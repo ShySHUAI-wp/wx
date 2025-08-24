@@ -1,2 +1,34 @@
 <!--pages/meal/meal.wxml-->
-<text>pages/meal/meal.wxml</text>
+<view class="page-container">
+  <!-- 页面标题 -->
+  <view class="title">我的健康画像</view>
+
+  <!-- 卡片容器 -->
+  <view class="card">
+    <!-- 基本资料标题 -->
+    <view class="section-title">基本资料</view>
+
+    <!-- 年龄输入项 -->
+    <view class="form-item">
+      <text class="label">年龄</text>
+      <input 
+        class="input-box" 
+        placeholder="请输入年龄" 
+        type="number"
+      />
+    </view>
+
+    <!-- 性别选择项 -->
+    <view class="form-item">
+      <text class="label">性别</text>
+      <radio-group class="radio-group">
+        <label class="radio-item">
+          <radio value="male" /> 男
+        </label>
+        <label class="radio-item">
+          <radio value="female" /> 女
+        </label>
+      </radio-group>
+    </view>
+  </view>
+</view>
