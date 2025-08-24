@@ -5,7 +5,10 @@
     "pages/milk/milk",
     "pages/collect/collect",
     "pages/profile/profile",
-    "pages/list/list"
+    "pages/list/list",
+    "pages/soup/soup",
+    "pages/medicine/medicine",
+    "pages/tea/tea"
   ],
   "window": {
    "navigationBarTitleText": "智膳坊",
