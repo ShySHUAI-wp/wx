@@ -1,66 +1,55 @@
 // pages/meal/meal.js
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
-
+    bloodPressure: 'normal', 
+    bloodSugar: 'normal' ,
+    tags: [
+      { name: '疲劳', checked: false },
+      { name: '失眠', checked: false },
+      { name: '消化不良', checked: false },
+      { name: '易感冒', checked: false },
+      { name: '头晕', checked: false },
+      { name: '食欲不振', checked: false },
+      { name: '便秘', checked: false },
+      { name: '腰酸背痛', checked: false },
+      { name: '手脚冰凉', checked: false },
+      { name: '无不良反应', checked: false }
+    ],
+    diseases: [
+      { name: '高血压', checked: false },
+      { name: '糖尿病', checked: false },
+      { name: '胃炎', checked: false },
+      { name: '冠心病', checked: false },
+      { name: '痛风', checked: false },
+      { name: '过敏史', checked: false },
+      { name: '其他', checked: false },
+      { name: '无', checked: false }
+    ]
   },
-
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-
+  handleIndexSelect(e) {
+    const { type, value } = e.currentTarget.dataset;
+    this.setData({
+      [type]: value
+    });
   },
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady() {
-
+  handleTagChange(e) {
+    const selectedValues = e.detail.value;
+    const newTags = this.data.tags.map(item => {
+      item.checked = selectedValues.includes(item.name);
+      return item;
+    });
+    this.setData({ tags: newTags });
+    console.log('当前选中的标签：', selectedValues);
   },
-
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload() {
-
-  },
-
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() {
-
-  },
-
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom() {
-
-  },
-
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage() {
-
+  handleDiseaseChange(e) {
+    const selectedValues = e.detail.value;
+    const newDiseases = this.data.diseases.map(item => {
+      // 判断当前疾病是否在选中列表中
+      item.checked = selectedValues.includes(item.name);
+      return item;
+    });
+    // 更新数据
+    this.setData({ diseases: newDiseases });
+    console.log('选中的值：', selectedValues);
   }
 })
