@@ -24,7 +24,7 @@
   </swiper>
 </view>
 <view class="card-row">
-  <navigator url="/pages/soup/soup" class="card">
+  <navigator url="/pages/soup-detail/soup-detail" class="card">
     <image class="card-icon" src="/assets/classify.png"></image>
     <text class="card-title">汤方专区</text>
     <text class="card-desc">滋阴润燥</text>
@@ -46,21 +46,16 @@
     <text class="header-title">养生资讯</text>
     <navigator url="/pages/medicine/medicine" class="header-more">更多 ></navigator>
   </view>
-  <!-- 资讯列表（两列布局） -->
   <view class="news-grid">
     <block wx:for="{{newsList}}" wx:key="id">
       <view class="news-card">
-        <!-- 封面区域（含视频标记、时长） -->
         <view class="card-media">
           <image class="media-img" src="{{item.cover}}"></image>
-          <!-- 视频标记（若为视频） -->
           <view wx:if="{{item.isVideo}}" class="video-tag">
             <image class="play-icon" src="/images/play.png"></image>
           </view>
-          <!-- 时长标签 -->
           <text wx:if="{{item.duration}}" class="duration-label">{{item.duration}}</text>
         </view>
-        <!-- 内容区域 -->
         <text class="card-title">{{item.title}}</text>
         <text class="card-play">{{item.playCount}}万次播放</text>
       </view>

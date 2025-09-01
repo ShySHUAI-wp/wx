@@ -13,7 +13,8 @@ Page({
       { name: '便秘', checked: false },
       { name: '腰酸背痛', checked: false },
       { name: '手脚冰凉', checked: false },
-      { name: '无不良反应', checked: false }
+      { name: '无不良反应', checked: false },
+      { name: '妊娠', checked: false }
     ],
     diseases: [
       { name: '高血压', checked: false },
@@ -44,12 +45,17 @@ Page({
   handleDiseaseChange(e) {
     const selectedValues = e.detail.value;
     const newDiseases = this.data.diseases.map(item => {
-      // 判断当前疾病是否在选中列表中
       item.checked = selectedValues.includes(item.name);
       return item;
     });
-    // 更新数据
     this.setData({ diseases: newDiseases });
     console.log('选中的值：', selectedValues);
+  },
+  onGenerate() {
+    wx.showToast({
+      title: '生成中...',
+      icon: 'loading',
+      duration: 2000
+    })
   }
 })

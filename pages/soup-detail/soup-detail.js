@@ -1,4 +1,4 @@
-// pages/soup/soup.js
+// pages/soup-detail/soup-detail.js
 Page({
 
   /**
